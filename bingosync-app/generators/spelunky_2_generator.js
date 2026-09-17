@@ -1,153 +1,122 @@
 var bingoGenerator = require("./generators/generator_bases/srl_generator_v5.js");
 
-var bingoList = [];
-bingoList[1] = [
-  { name: "Throw a Hired Hand into a Ghost", types: ["HH"] },
-  { name: "Give a Pet to a Caveman", types: [] },
-  { name: "Use a Parachute", types: [] },
-  { name: "Become a thief (and not a vandal!)", types: ["Sparrow"] },
-];
-bingoList[2] = [
-  { name: "Deliver Yang's Turkeys", types: ["Yang"] },
-  { name: "Complete 4 levels with Climbing Gloves consecutively", types: [] },
-  { name: "Rescue a total of 4 Pets in one run", types: ["HP"] },
-  { name: "Collect 4 Idols in one run", types: ["Gold"] },
-];
-bingoList[3] = [
-  { name: "Spawn the Kapala by sacrificing yourself", types: ["Death"] },
-  { name: "Curse and then defeat Quillback", types: [] },
-  { name: "Spawn an Eggplant", types: ["Eggplant"] },
-  { name: "Eat 3 Cooked Turkeys in one run", types: ["HP"] },
-];
-bingoList[4] = [
-  { name: "Die from a Monkey's stun", types: ["Death"] },
-  { name: "Buy out an entire shop", types: ["Gold"] },
-  { name: "Obtain 16 current HP", types: ["HP"] },
-  { name: "Find and destroy a pot of gold", types: [] },
-];
-bingoList[5] = [
-  { name: "Upset a Hired Help (and survive)", types: ["HH"] },
-  { name: "Obtain 16 favor", types: ["Favor"] },
-  { name: "Carry a Webgun through 4 levels consecutively", types: [] },
-  { name: "Leave 4 levels after breaking the Cursed Pot", types: [] },
-];
-bingoList[6] = [
-  { name: "Kill Sparrow", types: ["Sparrow"] },
-  { name: "Snap Hou Yi's Bow in a Bear Trap", types: [] },
-  { name: "Kill 6 Shopkeepers", types: [] },
-  { name: "Sacrifice 3 mounts", types: ["Favor"] },
-];
-bingoList[7] = [
-  { name: "Buy out Yang's pet shop", types: ["Yang","Gold"] },
-  { name: "Kill Tun", types: [] },
-  { name: "Keep a mount alive for 4 levels consecutively", types: [] },
-  { name: "Feed the same Mantrap 4 bodies", types: [] },
-];
-bingoList[8] = [
-  { name: "Enter Ghist's shop", types: [] },
-  { name: "Snap a Shopkeeper in a Bear Trap", types: [] },
-  { name: "Complete 4 levels consecutively without collecting items, HP, weapons, or mounts", types: [] },
-  { name: "Keep a Hired Help alive for 4 levels consecutively", types: ["HH"] },
-];
-bingoList[9] = [
-  { name: "Snap any back item in a Bear Trap", types: [] },
-  { name: "Keep Tun alive and leave the level with her Crossbow", types: [] },
-  { name: "See that Van Horsing kills Vlad", types: [] },
-  { name: "Receive a Bomb Bag from the Salad Sisters", types: [] },
-];
-bingoList[10] = [
-  { name: "Carry Yang's key to rescue Van Horsing", types: ["Yang"] },
-  { name: "Befriend the Golden Monkey", types: [] },
-  { name: "Survive an explosion", types: ["HP"] },
-  { name: "Never obtain the Kapala", types: ["Restriction","Favor"] },
-];
-bingoList[11] = [
-  { name: "Kill a Witch Doctor while cursed", types: [] },
-  { name: "Obtain the Punish Ball / Ball and Chain", types: ["Favor"] },
-  { name: "Swap back items for Vlad's Cape", types: [] },
-  { name: "Obtain a total of 5 Hired Hands at once (Not all alive required)", types: ["HH"] },
-];
-bingoList[12] = [
-  { name: "Teleport into a vault", types: [] },
-  { name: "Obtain the Broken Sword", types: ["Clone Gun"] },
-  { name: "Offer an Idol to Madame Tusk", types: ["Gold"] },
-  { name: "Have a Necromancer ressurect a Pet", types: [] },
-];
-bingoList[13] = [
-  { name: "Pick up Hedjet while being a criminal", types: [] },
-  { name: "Clone Royal Jelly", types: ["Clone Gun"] },
-  { name: "Slay Queen Bee", types: [] },
-  { name: "Defeat Vlad with a Camera", types: [] },
-];
-bingoList[14] = [
-  { name: "Slurp Elixir", types: ["HP"] },
-  { name: "Kill a Ghist", types: [] },
-  { name: "Bounce with a Yeti on a Spring Trap", types: [] },
-  { name: "Defeat Olmec in 90 seconds or less", types: [] },
-];
-bingoList[15] = [
-  { name: "Clone Waddler", types: ["Clone Gun"] },
-  { name: "Unleash the Boulder", types: [] },
-  { name: "Kill a Salad Sister in the Ice Caves", types: [] },
-  { name: "Carry Eggplant through 4 levels consecutively", types: ["Eggplant"] },
-];
-bingoList[16] = [
-  { name: "Complete City of Gold", types: [] },
-  { name: "Be cursed twice in one run", types: [] },
-  { name: "Never obtain Kali favor", types: ["Restriction","Favor"] },
-  { name: "Defeat the Yeti Queen and Yeti King", types: [] },
-];
-bingoList[17] = [
-  { name: "Complete Duat", types: [] },
-  { name: "Slay Kingu without the use of Excalibur", types: [] },
-  { name: "Kill a Lavamander", types: [] },
-  { name: "Bounce between two lasers", types: [] },
-];
-bingoList[18] = [
-  { name: "Obtain the Alien Compass", types: [] },
-  { name: "Die to Anubis' Scepter's special attack", types: ["Death"] },
-  { name: "Steal the Tusk Idol", types: ["Sparrow","Gold"] },
-  { name: "Ride all 3 living mounts at least once", types: [] },
-];
-bingoList[19] = [
-  { name: "Obtain the Plasma Cannon", types: [] },
-  { name: "Don the True Crown", types: [] },
-  { name: "Die to an Alien riding a Mech", types: ["Death"] },
-  { name: "Never wear a back item", types: ["Restriction"] },
-];
-bingoList[20] = [
-  { name: "Visit the Pleasure Palace as a VIP", types: ["Gold"] },
-  { name: "Slay Tiamat and escape to the surface", types: ["Victory"] },
-  { name: "Clone yourself", types: ["Clone Gun"] },
-  { name: "Remain cursed for 8 levels in one run", types: [] },
-];
-bingoList[21] = [
-  { name: "Defeat Tiamat and leave the level with a mount", types: ["Victory"] },
-  { name: "Befriend Qilin on a Volcana/Tide Pool run", types: [] },
-  { name: "Obtain 1.5 million score in one run", types: ["Gold"] },
-  { name: "Steal from 4 Shopkeeper vaults in one run", types: ["Gold"] },
-];
-bingoList[22] = [
-  { name: "Split Madame Tusk's vault with Sparrow", types: ["Sparrow","Gold"] },
-  { name: "Awaken the Eggplant Child", types: ["Eggplant"] },
-  { name: "Kill 7 NPCs in one run, excluding HH, Shopkeeps, and Bodyguards", types: [] },
-  { name: "Befriend Qilin on a Jungle/Temple run", types: [] },
-];
-bingoList[23] = [
-  { name: "Complete the Sun Challenge", types: ["Gold"] },
-  { name: "Collect $400,000 from the City of Gold", types: ["Gold"] },
-  { name: "Behead a Goliath Frog with Excalibur", types: [] },
-  { name: "Slay Hundun and return to the surface", types: ["Victory"] },
-];
-bingoList[24] = [
-  { name: "Never collect gold", types: ["Restriction","Clone Gun","Gold"] },
-  { name: "Complete 10 levels with the Punish Ball / Ball and Chain in one run", types: ["Favor"] },
-  { name: "Destroy 5 Altars in one run", types: ["Favor"] },
-  { name: "Never use the whip", types: ["Restriction"] },
-];
-bingoList[25] = [
-  { name: "Open the portal to the Cosmic Ocean", types: ["Victory"] },
-  { name: "Don the Eggplant Crown", types: ["Eggplant"] },
-  { name: "Never increase your HP", types: ["Restriction","HP"] },
-  { name: "Defeat Hundun while cursed", types: ["Victory"] },
+var bingoList = [
+  {"name":"Throw a Hired Hand into a Ghost"},
+  {"name":"Give a Pet to a Caveman"},
+  {"name":"Use a Parachute"},
+  {"name":"Become a thief (and not a vandal!)"},
+  {"name":"Deliver all of Yang's Turkeys"},
+  {"name":"Complete 4 levels with Climbing Gloves consecutively"},
+  {"name":"Rescue a total of 4 Pets in one run"},
+  {"name":"Collect 4 Idols in one run"},
+  {"name":"Spawn the Kapala by sacrificing yourself"},
+  {"name":"Curse and then defeat Quillback"},
+  {"name":"Spawn an Eggplant"},
+  {"name":"Eat 3 Cooked Turkeys in one run"},
+  {"name":"Die from a Monkey's stun"},
+  {"name":"Buy out an entire shop"},
+  {"name":"Obtain 16 current HP"},
+  {"name":"Destroy a pot of gold"},
+  {"name":"Upset a Hired Help (and survive)"},
+  {"name":"Obtain 16 favor"},
+  {"name":"Carry a Webgun through 4 levels consecutively"},
+  {"name":"Exit 4 levels after breaking the Cursed Pot in one run"},
+  {"name":"Kill Sparrow"},
+  {"name":"Snap Hou Yi's Bow in a Bear Trap"},
+  {"name":"Kill 6 Shopkeepers (needs to give aggro)"},
+  {"name":"Sacrifice 3 mounts in one run"},
+  {"name":"Buy out Yang's pet shop"},
+  {"name":"Get forgiven by tun"},
+  {"name":"Keep a mount alive for 4 levels consecutively"},
+  {"name":"Feed the same Mantrap 4 body type entities"},
+  {"name":"Enter Ghist's shop"},
+  {"name":"Snap a Shopkeeper in a Bear Trap"},
+  {"name":"Complete 4 levels in the Low% restriction consecutively"},
+  {"name":"Keep a Hired Help alive for 4 levels consecutively"},
+  {"name":"Snap any back item in a Bear Trap"},
+  {"name":"Keep Tun alive and leave the level with her Crossbow"},
+  {"name":"Watch Van Horsing kill Vlad"},
+  {"name":"Receive a Bomb Bag from the Salad Sisters"},
+  {"name":"Carry Yang's key to rescue Van Horsing"},
+  {"name":"Get the Golden Monkey"},
+  {"name":"Survive an explosion"},
+  {"name":"Kill a Witch Doctor while cursed"},
+  {"name":"Obtain the Ball and Chain"},
+  {"name":"Leave Vlad's Castle without a Cape"},
+  {"name":"Obtain a total of 5 Hired Hands in one run (Not all alive required)"},
+  {"name":"Ghost a vault"},
+  {"name":"Obtain the Broken Sword"},
+  {"name":"Offer an Idol to Madame Tusk"},
+  {"name":"Have a Necromancer resurrect a Mount"},
+  {"name":"Pick up Hedjet while being a criminal before entering BM"},
+  {"name":"Clone Royal Jelly"},
+  {"name":"Kill Queen Bee"},
+  {"name":"Defeat Vlad without telefragging or arrows"},
+  {"name":"Get cursed/poisoned with Elixir"},
+  {"name":"Kill a Ghist (allow destroying the body)"},
+  {"name":"Bounce with an alive Yeti on a Spring Trap"},
+  {"name":"Defeat Olmec Phase 3 in 90 seconds or less"},
+  {"name":"Clone Waddler"},
+  {"name":"Ride the Boulder until it stops or reaches below the level"},
+  {"name":"Kill a Salad Sister in the Ice Caves"},
+  {"name":"Carry Eggplant through 4 levels consecutively"},
+  {"name":"Complete City of Gold"},
+  {"name":"Be cursed twice in one run"},
+  {"name":"Defeat the Yeti Queen and Yeti King"},
+  {"name":"Enter Duat"},
+  {"name":"Kill Kingu without the use of Excalibur"},
+  {"name":"Kill a Lavamander / Magmar"},
+  {"name":"Bounce between two lasers"},
+  {"name":"Get the Alien Compass"},
+  {"name":"Die to Anubis' Scepter's special attack"},
+  {"name":"Collect the Tusk Idol"},
+  {"name":"Ride 3 Mount types in one run"},
+  {"name":"Get the Plasma Cannon"},
+  {"name":"Get the True Crown"},
+  {"name":"Die to a Mech"},
+  {"name":"Beat the game while never wearing a back item"},
+  {"name":"Visit the Pleasure Palace as a VIP"},
+  {"name":"Kill Tiamat and beat the game"},
+  {"name":"Clone yourself"},
+  {"name":"Exit 8 levels while cursed in one run"},
+  {"name":"Beat the game while riding a mount"},
+  {"name":"Befriend Qilin on a Tide Pool run"},
+  {"name":"Obtain 1 million score in one run"},
+  {"name":"Steal from 4 Shopkeeper vaults"},
+  {"name":"Split Madame Tusk's vault with Sparrow"},
+  {"name":"Get the Eggplant Child"},
+  {"name":"Kill 6 NPCs in one run, excluding HH, Shopkeeps, and Bodyguards (3 Tun kills count as 1)"},
+  {"name":"Befriend Qilin on a Temple run"},
+  {"name":"Complete the Sun Challenge"},
+  {"name":"Collect $300,000 from the City of Gold"},
+  {"name":"Behead a Goliath Frog with Excalibur"},
+  {"name":"Kill Hundun and beat the game"},
+  {"name":"Never collect gold for 8 levels"},
+  {"name":"Complete 4 levels with the Punish Ball"},
+  {"name":"Destroy 3 Altars in one run"},
+  {"name":"Never use the whip for 8 levels"},
+  {"name":"Open the portal to the Cosmic Ocean"},
+  {"name":"Get the Eggplant Crown"},
+  {"name":"Beat the game without increasing your HP"},
+  {"name":"Defeat Hundun while cursed"},
+  {"name":"Sacrifice a rock"},
+  {"name":"Kill a shopkeeper and get forgiven"},
+  {"name":"Beat the game with equal health, bomb and ropes"},
+  {"name":"Give Yang a shotgun"},
+  {"name":"Buy the Hedjet"},
+  {"name":"Break the Ball and Chain"},
+  {"name":"Buy out the Ghist shop"},
+  {"name":"Be poisoned and cursed at the same time"},
+  {"name":"Perform a no-clip"},
+  {"name":"Blow up a back item"},
+  {"name":"Get crushed"},
+  {"name":"Kill the Alien Queen"},
+  {"name":"Destroy Yangs corpse"},
+  {"name":"Get an alive NPC stuck in a web"},
+  {"name":"Collect no gold in City of Gold"},
+  {"name":"Sacrifice a Crocman"},
+  {"name":"Steal a dice"},
+  {"name":"Stick a paste bomb to yourself"},
+  {"name":"Pick up two of the same accessory"},
+  {"name":"Use a mattock until it breaks"}
 ];
